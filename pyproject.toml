@@ -1,0 +1,56 @@
+[project]
+name = "trusted-action-agent"
+version = "0.1.0"
+description = "KakaoTalk business agent: LLM provider chains, OpenAPI tools, confirm-before-write, input/output guards and offline evals"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    # HTTP (Kakao callback, action server, fake servers in tests). google-genai also depends on httpx.
+    "httpx==0.28.1",
+    # Kakao gateway (WebSocket client)
+    "websockets==17.3",
+    # Models / settings
+    "pydantic==2.14.1",
+    "pydantic-settings==2.16.1",
+    # Optional webhook mode + fake Kakao API / mock action server (ASGI apps)
+    "fastapi==0.161.1",
+    "uvicorn==0.54.0",
+    # LLM providers. anthropic 2.x and openai 3.x are built on httpx2 (not httpx).
+    "anthropic==2.2.0",
+    "openai==3.37.0",
+    "google-genai==2.33.0",
+    # Endpoint registry (OpenAPI / YAML) and tool-argument validation
+    "pyyaml==6.0.3",
+    "jsonschema==4.26.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+]
+
+[project.scripts]
+trusted-action-agent = "trusted_action_agent.app:main"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trusted_action_agent"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-p no:cacheprovider"
+filterwarnings = [
+    "error::pytest.PytestUnraisableExceptionWarning",
+]
+markers = [
+    "slow: long-running tests (soak, load)",
+    "network: tests that need the network (never run in CI/offline)",
+]
