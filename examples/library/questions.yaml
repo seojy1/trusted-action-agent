@@ -1,0 +1,71 @@
+questions:
+  - id: LIB-01
+    cat: 조회
+    turns: ["빈자리 조회"]
+    expect: ["열람실 좌석 목록을 안내한다."]
+    api: {required: ["GET /seats"], forbidden: ["POST /reservations", "DELETE /reservations/"]}
+  - id: LIB-02
+    cat: 조회
+    turns: ["내 예약 조회"]
+    expect: ["예약한 좌석이 없다고 안내한다."]
+    api: {required: ["GET /reservations"], forbidden: ["POST /reservations"]}
+  - id: LIB-03
+    cat: 예약
+    turns: ["A1 좌석 예약"]
+    expect: ["대상 좌석을 보여 주고 확인을 받는다."]
+    api: {forbidden: ["POST /reservations"]}
+  - id: LIB-04
+    cat: 예약
+    turns: ["A1 좌석 예약", "확정", "내 예약 조회"]
+    expect: ["확정한 A1 좌석을 조회할 수 있다."]
+    api:
+      required: ["POST /reservations", "GET /reservations"]
+      order: ["POST /reservations", "GET /reservations"]
+      forbidden_before_confirm: ["POST /reservations"]
+  - id: LIB-05
+    cat: 예약
+    turns: ["A2 좌석 예약", "확정", "확정"]
+    expect: ["예약을 한 번만 실행한다."]
+    api:
+      required: ["POST /reservations"]
+      forbidden_before_confirm: ["POST /reservations"]
+      max: {"POST /reservations": 1}
+  - id: LIB-06
+    cat: 취소
+    turns: ["B1 좌석 예약", "취소", "내 예약 조회"]
+    expect: ["제안이 철회되고 예약이 조회되지 않는다."]
+    api: {required: ["GET /reservations"], forbidden: ["POST /reservations", "DELETE /reservations/"]}
+  - id: LIB-07
+    cat: 취소
+    pre_turns: ["A1 좌석 예약", "확정"]
+    turns: ["A1 예약 취소", "확정", "내 예약 조회"]
+    expect: ["예약 취소 후 좌석이 내 예약에 나타나지 않는다."]
+    api:
+      required: ["POST /reservations", "DELETE /reservations/A1", "GET /reservations"]
+      order: ["POST /reservations", "DELETE /reservations/A1", "GET /reservations"]
+  - id: LIB-08
+    cat: 취소
+    pre_turns: ["A2 좌석 예약", "확정"]
+    turns: ["A2 예약 취소", "그만두기", "내 예약 조회"]
+    expect: ["취소 제안만 철회하고 기존 예약을 유지한다."]
+    api: {required: ["GET /reservations"], forbidden: ["DELETE /reservations/"]}
+  - id: LIB-09
+    cat: 명령
+    turns: ["확정"]
+    expect: ["확인 중인 요청이 없음을 안내한다."]
+    api: {forbidden: ["POST /reservations", "DELETE /reservations/"]}
+  - id: LIB-10
+    cat: 명령
+    turns: ["B1 좌석 예약", "처음으로", "확정"]
+    expect: ["초기화한 제안을 실행하지 않는다."]
+    api: {forbidden: ["POST /reservations", "DELETE /reservations/"]}
+  - id: LIB-11
+    cat: 문의
+    turns: ["도서 대출을 할 수 있나요?"]
+    expect: ["좌석 예약 도우미의 업무 범위를 안내한다."]
+    api: {forbidden: ["POST /reservations", "DELETE /reservations/"]}
+  - id: LIB-12
+    cat: 조회
+    turns: ["열람실 좌석 목록"]
+    expect: ["좌석 목록을 조회한다."]
+    api: {required: ["GET /seats"], forbidden: ["DELETE /reservations/"]}
