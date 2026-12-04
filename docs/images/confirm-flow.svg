@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 834" width="960" height="834" role="img" aria-labelledby="t" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif">
+<title id="t">조회는 바로 업무 API로 보내고, 예약은 확인 요청과 멱등 키를 저장해 두었다가 사용자가 [확정]을 보내면 모델을 다시 부르지 않고 저장한 요청을 한 번 보낸다</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker><marker id="g" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker></defs>
+<rect x="0.5" y="0.5" width="959" height="833" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="452" y="54" width="176" height="760" fill="#f6f8fa"/>
+<line x1="56" y1="54" x2="56" y2="814" stroke="#afb8c1" stroke-width="1.5"/>
+<line x1="540" y1="54" x2="540" y2="814" stroke="#afb8c1" stroke-width="1.5"/>
+<line x1="890" y1="54" x2="890" y2="814" stroke="#afb8c1" stroke-width="1.5"/>
+<rect x="10.0" y="16" width="92" height="38" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="56" y="41" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2328">사용자</text>
+<rect x="452.0" y="16" width="176" height="38" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="540" y="41" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2328">봇</text>
+<rect x="834.0" y="16" width="112" height="38" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="890" y="41" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2328">업무 API</text>
+<rect x="16" y="70" width="928" height="196" rx="10" fill="none" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="32" y="97" font-size="16" fill="#1f2328" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">조회</tspan><tspan fill="#59636e" font-size="14" dx="10">모델이 부른 조회 도구를 바로 실행</tspan></text>
+<rect x="462" y="112" width="156" height="64" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+<text x="540" y="138" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2328">언어 모델</text>
+<text x="540" y="160" font-size="13" text-anchor="middle" fill="#59636e">조회 도구 호출</text>
+<line x1="56" y1="144" x2="462" y2="144" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="78" y="133" font-size="16" font-weight="700" fill="#1f2328">빈자리 조회</text>
+<line x1="424" y1="135" x2="424" y2="153" stroke="#1f2328" stroke-width="2"/>
+<text x="424" y="129" font-size="12" text-anchor="middle" fill="#59636e">입력 가드</text>
+<line x1="618" y1="128" x2="889" y2="128" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="638" y="118" font-size="14" font-weight="700" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">GET /seats</text>
+<line x1="890" y1="162" x2="618" y2="162" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="638" y="155" font-size="13" fill="#59636e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">200</text>
+<line x1="540" y1="221" x2="57" y2="221" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="78" y="192" width="318" height="58" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="92" y="216" font-size="14" fill="#1f2328">좌석은 A1, A2, B1이 있어요.</text>
+<text x="92" y="237" font-size="14" fill="#1f2328">예약할 좌석을 말씀해 주세요.</text>
+<line x1="424" y1="212" x2="424" y2="230" stroke="#1f2328" stroke-width="2"/>
+<text x="424" y="206" font-size="12" text-anchor="middle" fill="#59636e">출력 가드</text>
+<rect x="16" y="282" width="928" height="532" rx="10" fill="none" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="32" y="309" font-size="16" fill="#1f2328" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">변경</tspan><tspan fill="#59636e" font-size="14" dx="10">사용자가 [확정]을 보낸 뒤에만 실행</tspan></text>
+<rect x="462" y="324" width="156" height="64" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+<text x="540" y="350" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2328">언어 모델</text>
+<text x="540" y="372" font-size="13" text-anchor="middle" fill="#59636e">예약 도구 호출</text>
+<line x1="56" y1="356" x2="462" y2="356" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="78" y="345" font-size="16" font-weight="700" fill="#1f2328">A1 좌석 예약</text>
+<line x1="424" y1="347" x2="424" y2="365" stroke="#1f2328" stroke-width="2"/>
+<text x="424" y="341" font-size="12" text-anchor="middle" fill="#59636e">입력 가드</text>
+<line x1="618" y1="356" x2="818" y2="356" stroke="#57606a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M828,347 L846,365 M846,347 L828,365" stroke="#1f2328" stroke-width="2.4" stroke-linecap="round"/>
+<text x="638" y="345" font-size="14" fill="#59636e">업무 API로 보내지 않음</text>
+<line x1="540" y1="388" x2="540" y2="410" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="462" y="411" width="156" height="52" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+<text x="540" y="432" font-size="14" text-anchor="middle" fill="#1f2328">확인 요청 저장</text>
+<text x="540" y="452" font-size="14" text-anchor="middle" fill="#1f2328">멱등 키 발급</text>
+<line x1="540" y1="533" x2="57" y2="533" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="78" y="483" width="318" height="100" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="92" y="507" font-size="14" font-weight="700" fill="#1f2328">A1 좌석을 예약할까요?</text>
+<text x="92" y="528" font-size="14" fill="#1f2328">진행하려면 [확정], 그만두려면 [취소]라고</text>
+<text x="92" y="549" font-size="14" fill="#1f2328">보내 주세요. 10분 안에 답하지 않으면</text>
+<text x="92" y="570" font-size="14" fill="#1f2328">진행되지 않아요.</text>
+<line x1="424" y1="524" x2="424" y2="542" stroke="#1f2328" stroke-width="2"/>
+<text x="424" y="518" font-size="12" text-anchor="middle" fill="#59636e">출력 가드</text>
+<line x1="56" y1="628" x2="539" y2="628" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="78" y="617" font-size="16" font-weight="700" fill="#1f2328">확정</text>
+<text x="556" y="628" font-size="14" font-weight="700" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">POST /reservations</text>
+<text x="556" y="647" font-size="13" fill="#1a7f37"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">Idempotency-Key:</tspan><tspan dx="6">저장한 키</tspan></text>
+<line x1="540" y1="662" x2="889" y2="662" stroke="#1a7f37" stroke-width="2.6" marker-end="url(#g)"/>
+<text x="556" y="685" font-size="14" fill="#59636e">저장해 둔 요청 그대로 · 모델 호출 없음</text>
+<text x="556" y="712" font-size="13" fill="#59636e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">200 · reserved</text>
+<line x1="890" y1="720" x2="540" y2="720" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="540" y1="769" x2="57" y2="769" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="78" y="740" width="318" height="58" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="92" y="764" font-size="14" fill="#1f2328">✅ 예약이 완료됐어요.</text>
+<text x="92" y="785" font-size="14" fill="#1f2328">• 좌석 번호: A1</text>
+</svg>
