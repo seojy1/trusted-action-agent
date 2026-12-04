@@ -1,0 +1,7 @@
+endpoints:
+  reserveSeat:
+    kind: write
+    confirm_template: "{seat} 좌석을 예약할까요?"
+  cancelReservation:
+    kind: write
+    confirm_template: "{seat} 좌석 예약을 취소할까요?"

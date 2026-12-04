@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: Library seat reservations
+  version: "1"
+servers:
+  - url: https://example.com
+paths:
+  /seats:
+    get:
+      operationId: listSeats
+      summary: 열람실 좌석과 예약 가능 여부 조회
+      responses:
+        "200": {description: Available seats}
+  /reservations:
+    get:
+      operationId: listReservations
+      summary: 요청한 이용객의 예약 조회
+      parameters:
+        - $ref: "#/components/parameters/CustomerRef"
+      responses:
+        "200": {description: Current user's reservations}
+    post:
+      operationId: reserveSeat
+      summary: 좌석 예약
+      parameters:
+        - $ref: "#/components/parameters/CustomerRef"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [seat]
+              properties:
+                seat:
+                  type: string
+                  description: 좌석 번호
+                  enum: [A1, A2, B1]
+      responses:
+        "200": {description: Reservation created}
+        "409": {description: Seat unavailable}
+  /reservations/{seat}:
+    delete:
+      operationId: cancelReservation
+      summary: 요청한 이용객의 좌석 예약 취소
+      parameters:
+        - $ref: "#/components/parameters/CustomerRef"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - name: seat
+          in: path
+          required: true
+          schema: {type: string, enum: [A1, A2, B1]}
+      responses:
+        "200": {description: Reservation cancelled}
+        "404": {description: Reservation not found}
+components:
+  parameters:
+    CustomerRef:
+      name: X-Customer-Ref
+      in: header
+      required: true
+      schema: {type: string}
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string}
